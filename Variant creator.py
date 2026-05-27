@@ -15,17 +15,17 @@ translations = {
         "title": "Test Yaratish Dasturi",
         "enter_question": "Savolni kiriting:",
         "enter_options": "Variantlarni kiriting:",
-        "enter_correct": "To‘g‘ri javob (A/B/C/D):",
+        "enter_correct": "To'g'ri javob (A/B/C/D):",
         "save_question": "Savolni Saqlash",
         "create_test": "Testni Yaratish",
         "clear": "Tozalash",
-        "question_list": "Savollar Ro‘yxati",
+        "question_list": "Savollar Ro'yxati",
         "success": "Muvaffaqiyat",
-        "success_question": "Savol muvaffaqiyatli qo‘shildi!",
+        "success_question": "Savol muvaffaqiyatli qo'shildi!",
         "success_test": "Testlar muvaffaqiyatli saqlandi!",
         "error": "Xato",
-        "error_fill": "Iltimos, barcha maydonlarni to‘ldiring va to‘g‘ri javobni tanlang!",
-        "error_no_questions": "Hech qanday savol qo‘shilmadi!",
+        "error_fill": "Iltimos, barcha maydonlarni to'ldiring va to'g'ri javobni tanlang!",
+        "error_no_questions": "Hech qanday savol qo'shilmadi!",
     },
     "en": {
         "title": "Test Creation Program",
@@ -112,7 +112,7 @@ def finalize_test():
     with open(file_path, "w", encoding="utf-8") as file:
         test_count = 1
         create_test(file, test_count, current_test_questions, "Asosiy")
-for i in range(4):  # 4 ta yangi test
+        for i in range(4):  # 4 ta yangi test
             test_count += 1
             shuffled_questions = random.sample(current_test_questions, len(current_test_questions))
             create_test(file, test_count, shuffled_questions, f"Variant {test_count}")
@@ -127,7 +127,7 @@ def create_test(file, test_number, questions, title):
     file.write(f"\n{title}\n" + "="*40 + "\n")
     for idx, q in enumerate(questions, 1):
         shuffled_options = random.sample(q["options"], len(q["options"]))
-        correct_index = q["options"].index(q["options"][ord(q["correct_answer"]) - ord("A")])
+        correct_index = ord(q["correct_answer"]) - ord("A")
         new_correct_index = shuffled_options.index(q["options"][correct_index])
         all_answers.append(f"{title}, Savol {idx}: {chr(65 + new_correct_index)}")
 
@@ -135,7 +135,7 @@ def create_test(file, test_number, questions, title):
         file.write(f"A) {shuffled_options[0]:<20}   C) {shuffled_options[2]}\n")
         file.write(f"B) {shuffled_options[1]:<20}   D) {shuffled_options[3]}\n\n")
     
-    # Har bir test betining pastki qismida #const yozuvini qo‘shish
+    # Har bir test betining pastki qismida #const yozuvini qo'shish
     file.write(f"{'#const'.rjust(40)}\n\n")
 
 # Natijalarni yangilash funksiyasi
@@ -147,7 +147,7 @@ def update_results_display():
         results_display.insert(tk.END, f"   B) {q['options'][1]}\n")
         results_display.insert(tk.END, f"   C) {q['options'][2]}\n")
         results_display.insert(tk.END, f"   D) {q['options'][3]}\n")
-        results_display.insert(tk.END, f"   To‘g‘ri javob: {q['correct_answer']}\n\n")
+        results_display.insert(tk.END, f"   To'g'ri javob: {q['correct_answer']}\n\n")
 
 # Tilni o'zgartirish funksiyasi
 def change_language(new_language):
@@ -179,7 +179,7 @@ menu = tk.Menu(root)
 root.config(menu=menu)
 language_menu = tk.Menu(menu, tearoff=0, font=("Arial", 10))  # Kichikroq shrift
 menu.add_cascade(label="tilni tanlang", menu=language_menu)
-language_menu.add_command(label="O‘zbekcha", command=lambda: change_language("uz"))
+language_menu.add_command(label="O'zbekcha", command=lambda: change_language("uz"))
 language_menu.add_command(label="English", command=lambda: change_language("en"))
 language_menu.add_command(label="Русский", command=lambda: change_language("ru"))
 
